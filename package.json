@@ -1,0 +1,25 @@
+{
+  "name": "live-deck",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "簡報互動系統：彈幕＋投票＋問答，讀 PDF 即可上台",
+  "scripts": {
+    "test": "node tests/moderation.test.mjs && node tests/e2e.mjs",
+    "start": "python3 -m http.server 8080"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wenzhotw/live-deck.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/wenzhotw/live-deck/issues"
+  },
+  "homepage": "https://github.com/wenzhotw/live-deck#readme",
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
+}
