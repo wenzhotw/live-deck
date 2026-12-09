@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>加入簡報</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="audience">
+  <header>
+    <div>
+      <strong>現場簡報</strong>
+      <div id="room-label"></div>
+    </div>
+    <span id="conn">連線中…</span>
+  </header>
+  <p id="offline" hidden>連線中斷，正在重連…</p>
+  <div id="gate">
+    <h1>輸入房間代碼</h1>
+    <p class="sub">部屋コード</p>
+    <input id="room-input" inputmode="latin" autocapitalize="off" maxlength="12" placeholder="例如 ab3k9p">
+    <button id="join-btn" type="button">加入</button>
+    <p id="gate-msg" class="form-msg"></p>
+  </div>
+  <main id="app" hidden>
+    <section id="view-danmaku" hidden>
+      <h1 id="prompt"></h1>
+      <p class="sub">アニメの口ぐせを送ってね</p>
+      <form id="d-form">
+        <input id="d-input" type="text" maxlength="40" placeholder="〜じゃ、〜でござる">
+        <button type="submit">送出・送信</button>
+      </form>
+      <p id="d-msg" class="form-msg"></p>
+      <div id="reacts" class="reacts"></div>
+    </section>
+    <section id="view-ask" hidden>
+      <h1>簡報進行中</h1>
+      <p class="sub">可以把問題排進佇列 · 質問をどうぞ</p>
+      <form id="q-form">
+        <input id="q-input" type="text" maxlength="40" placeholder="輸入問題（40字內）">
+        <button type="submit">送出問題</button>
+      </form>
+      <p id="q-msg" class="form-msg"></p>
+      <ul id="q-list"></ul>
+    </section>
+    <section id="view-poll" hidden>
+      <h1 id="poll-q-au"></h1>
+      <div id="poll-opts"></div>
+      <p id="poll-msg" class="form-msg"></p>
+      <div id="poll-result" hidden></div>
+    </section>
+    <section id="view-wait" hidden>
+      <h1>等待簡報開始…</h1>
+      <p class="sub">しばらくお待ちください</p>
+    </section>
+  </main>
+  <script src="vendor/mqtt.min.js"></script>
+  <script type="module" src="js/audience.js"></script>
+</body>
+</html>

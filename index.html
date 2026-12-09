@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>現場互動簡報</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="presenter">
+  <div id="setup">
+    <div class="setup-grid">
+      <section>
+        <p class="eyebrow">NCCU 日本語セミナー</p>
+        <h1>現場互動簡報</h1>
+        <label id="drop" class="drop">
+          <input id="file" type="file" accept="application/pdf,.pdf">
+          <strong>拖曳 PDF 到這裡，或按一下選擇</strong>
+          <span>只在這台電腦播放，不會上傳</span>
+        </label>
+        <p id="file-name"></p>
+        <button id="start" class="primary" type="button" disabled>進入全螢幕並開始</button>
+        <p class="hint">先讓觀眾掃碼。開始後：←→ 翻頁，? 看快捷鍵。投票預設在含「正答率」的那一頁。</p>
+      </section>
+      <section class="room-card">
+        <p>房間代碼</p>
+        <p id="room-code" class="room-code" data-room=""></p>
+        <div id="setup-qr" class="qr-box"></div>
+        <p id="setup-url" class="join-url"></p>
+        <button id="copy" type="button">複製觀眾連結</button>
+        <button id="new-room" type="button">新房間</button>
+      </section>
+    </div>
+  </div>
+
+  <div id="stage" hidden>
+    <canvas id="pdf"></canvas>
+    <div id="danmaku"></div>
+    <aside id="opening" hidden>
+      <div id="big-qr" class="qr-box"></div>
+      <p id="big-url" class="join-url"></p>
+      <p id="big-prompt"></p>
+    </aside>
+    <div id="mini-qr" class="qr-box" hidden></div>
+    <aside id="poll-card" hidden>
+      <h2>投票結果</h2>
+      <p id="poll-q"></p>
+      <div id="poll-bars"></div>
+      <p id="poll-note"></p>
+    </aside>
+    <div id="poll-live" hidden>
+      <span>投票進行中</span>
+      <b id="poll-total">0</b><span> 票 · </span>
+      <span id="poll-timer">0:30</span>
+      <small> · V 揭曉</small>
+    </div>
+    <section id="qa" hidden>
+      <header>
+        <h2>問答牆</h2>
+        <p>依讚數排序 · Enter 標記已回答 · Delete 刪除 · Esc 關閉</p>
+      </header>
+      <ol id="qa-list"></ol>
+    </section>
+    <div id="help" hidden>
+      <div class="help-card">
+        <h2>快捷鍵</h2>
+        <ul>
+          <li><kbd>→</kbd> <kbd>↓</kbd> <kbd>Space</kbd> <kbd>PgDn</kbd> 下一頁</li>
+          <li><kbd>←</kbd> <kbd>↑</kbd> <kbd>PgUp</kbd> 上一頁</li>
+          <li><kbd>D</kbd> 彈幕開關　<kbd>V</kbd> 開／揭曉投票</li>
+          <li><kbd>Q</kbd> 問答牆　<kbd>H</kbd> QR　<kbd>C</kbd> 清除彈幕</li>
+          <li><kbd>Esc</kbd> 關閉疊層　<kbd>F</kbd> 全螢幕　<kbd>?</kbd> 本說明</li>
+          <li>問答牆：<kbd>↑</kbd><kbd>↓</kbd> 選擇　<kbd>Enter</kbd> 已回答</li>
+        </ul>
+      </div>
+    </div>
+    <div id="chrome">
+      <span id="slide-label">–</span>
+      <span id="conn">連線中…</span>
+      <span id="viewers">觀眾 0</span>
+    </div>
+    <div id="offline" hidden>離線 — 簡報仍可翻頁，觀眾暫無法互動</div>
+  </div>
+  <div id="toast" hidden></div>
+  <script src="vendor/mqtt.min.js"></script>
+  <script src="vendor/pdf.min.js"></script>
+  <script src="vendor/qrcode.js"></script>
+  <script type="module" src="js/presenter.js"></script>
+</body>
+</html>
